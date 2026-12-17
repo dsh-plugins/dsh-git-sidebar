@@ -18,7 +18,18 @@
  * each stylesheet is injected as a `<style>` element the plugin's effect owns.
  */
 
-import { injectStyle, UI_SERVICE } from '@dsh-plugin/dsh-loader/client'
+function injectStyle(pluginId: string, cssId: string, css: string): () => void {
+  if (typeof document === 'undefined' || !css) return () => {}
+  const tagId = `${pluginId}/${cssId}`
+  const existing = document.querySelector(`style[data-plugin-css="${tagId}"]`)
+  if (existing !== null) return () => {}
+  const style = document.createElement('style')
+  style.dataset.plugin = pluginId
+  style.dataset.pluginCss = tagId
+  style.textContent = css
+  document.head.appendChild(style)
+  return () => { style.remove() }
+}
 import type {
   CommitDetailArgs, CommitFilesPayload, CommitSidesArgs, DiffArgs, DiffPayload, DiffSides,
 } from './shared.ts'
@@ -542,7 +553,7 @@ function editorService(ctx: GitClientContext): () => MonacoEditorFace | undefine
 }
 
 export const name = SOURCE
-export const inject = [UI_SERVICE, 'remote', 'slots', 'locale', 'sidebarRightTabs', 'sidebarRight']
+export const inject = ['remote', 'slots', 'locale', 'sidebarRightTabs', 'sidebarRight']
 
 /** 注册 Git 页签、工具卡和远程接口，所有注册随插件卸载。 */
 export function apply(ctx: GitClientContext): void {

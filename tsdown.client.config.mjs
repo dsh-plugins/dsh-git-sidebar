@@ -8,7 +8,7 @@ export default {
   target: 'chrome130',
   clean: false,
   dts: false,
-  deps: { neverBundle: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'zod', '@dsh-plugin/dsh-loader/client'] },
+  deps: { neverBundle: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'zod'] },
   outputOptions: {
     entryFileNames: 'client.js',
     banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(pkg.name)}, factory: (require) => {`,

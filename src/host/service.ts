@@ -16,6 +16,7 @@ import {
   SelectOutcome, SelectRepositoryArgs, StashApplyArgs, StashArgs, StashDropArgs, StashEntry, StashListArgs,
   StatusArgs, StatusSnapshot, SyncArgs, WriteOutcome,
 } from '../shared.ts'
+import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import { REMOTE_METHODS } from '../remote-descriptor.ts'
 import {
   abort, checkout, createBranch, deleteBranch as deleteBranchEntry, hasTrackedChanges, isValidBranchName,
@@ -40,6 +41,27 @@ import {
 import { NoRepository, messageOf, readIdentity, readStatus, topLevel, unavailable } from './status.ts'
 import { commitPaths, commitStaged, hasStagedChanges, write } from './write.ts'
 import type { WriteKind } from './write.ts'
+
+const REMOTE_METHOD_DESCRIPTOR = '@deepseek-ai/dsh-typert-protocol/remote-methods'
+
+function exposeDirectMethods(service: object, methods: readonly string[]): void {
+  const prototype = Object.getPrototypeOf(service) as object
+  for (const method of methods) {
+    if (typeof Object.getOwnPropertyDescriptor(prototype, method)?.value !== 'function') {
+      throw new TypeError(`git-sidebar: Typert remote method missing: ${method}`)
+    }
+  }
+  Object.defineProperty(prototype, REMOTE_METHOD_DESCRIPTOR, {
+    configurable: true,
+    value: Object.freeze({
+      version: 1,
+      methods: Object.freeze(methods.map(method => Object.freeze({
+        method,
+        invocation: Object.freeze({ kind: 'direct' }),
+      }))),
+    }),
+  })
+}
 
 /** Resolved configuration of the six endpoints. */
 export interface ServiceConfig extends DiffConfig {
@@ -70,7 +92,6 @@ interface Target {
  * problem rather than a failed call.
  */
 export function createGitSidebarService(ctx: HostContext, config: ServiceConfig) {
-  const { TypertRemoteService, exposeDirectMethods } = ctx.dshLoader.dsh.typert
   class GitSidebarService extends TypertRemoteService {
     private readonly home: HostContext
     private readonly config: ServiceConfig
@@ -82,7 +103,7 @@ export function createGitSidebarService(ctx: HostContext, config: ServiceConfig)
     private readonly selected = new Map<string, string>()
 
     constructor(ctx: HostContext, config: ServiceConfig) {
-      super(ctx, 'gitSidebar')
+      super(ctx as never, 'gitSidebar')
       this.home = ctx
       this.config = config
     }
