@@ -40,12 +40,12 @@
     "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.20.1"
+    "@deepseek-ai/schemastery": "^3.20.2-alpha.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.3",
-    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.3",
+    "@deepseek-ai/cordis": "~4.2.2-alpha.3",
+    "@deepseek-ai/dsh-tools": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.4.0-alpha.1",
     "@dsh-plugin/dsh-monaco": ">=0.3.0-0"
   },
   "peerDependenciesMeta": {
@@ -54,9 +54,9 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.3",
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-alpha.1",
     "@types/node": "^22.10.0",
     "esbuild": "^0.28.2",
     "tsdown": "^0.22.14",
@@ -64,7 +64,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "dsh": {
     "bundle": {
